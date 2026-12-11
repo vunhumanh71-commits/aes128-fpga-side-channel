@@ -1,0 +1,370 @@
+Reading C:/intelFPGA_lite/17.1/modelsim_ase/tcl/vsim/pref.tcl
+
+# 10.5b
+
+# cd {D:/FPGA/AES_SCA_10R/sim}
+# reading modelsim.ini
+#  do {D:/FPGA/AES_SCA_10R/sim/run_sca_sim.do} 2000 1553997862 2 2b7e151628aed2a6abf7158809cf4f3c
+# onbreak {resume}
+# 
+# ---- 0. Ham thoat an toan: batch -> quit voi ma loi (khong treo); GUI -> abort --
+# proc sca_die {msg} {
+#     echo "DO> FATAL: $msg"
+#     if {[batch_mode]} {
+#         quit -f -code 1
+#     } else {
+#         abort
+#     }
+# }
+# if {[batch_mode]} {
+#     # Bat ky lenh nao loi (vd: vlog bao loi cu phap) -> thoat ngay voi ma 2
+#     onerror {quit -f -code 2}
+# }
+# 
+# ---- 1. Tham so dong lenh -----------------------------------------------------
+# set N_TRACES    2000
+# 2000
+# set SEED        1553997862
+# 1553997862
+# set TEXT_BLOCKS 0
+# 0
+# set KEY_HEX     2b7e151628aed2a6abf7158809cf4f3c
+# 2b7e151628aed2a6abf7158809cf4f3c
+# set NIST_KEY    2b7e151628aed2a6abf7158809cf4f3c
+# 2b7e151628aed2a6abf7158809cf4f3c
+# set RTL_ARG     ""
+# if {$argc >= 1} { set N_TRACES    $1 }
+# 2000
+# if {$argc >= 2} { set SEED        $2 }
+# 1553997862
+# if {$argc >= 3} { set TEXT_BLOCKS $3 }
+# 2
+# if {$argc >= 4} { set KEY_HEX     [string tolower $4] }
+# 2b7e151628aed2a6abf7158809cf4f3c
+# if {$argc >= 5} { set RTL_ARG     $5 }
+# 
+# ---- 2. Dinh vi thu muc sim\ tuyet doi ----------------------------------------
+#   KHONG tin [info script]: ModelSim 10.5b (Quartus 17.1) tra ve .../modelsim_ase/tcl/vsim.
+#   Thu lan luot cac ung vien, chi chap nhan thu muc THUC SU chua run_sca_sim.do:
+#     (1) bien moi truong SCA_SIM_DIR  (run_full_demo.py dat san)
+#     (2) thu muc hien hanh [pwd]       (runner da cd + dat cwd = sim)
+#     (3) [info script]                 (chi de tuong thich ModelSim/Questa ban moi)
+# proc sca_is_sim_dir {d} {
+#     if {$d eq ""} { return 0 }
+#     return [file exists [file join $d run_sca_sim.do]]
+# }
+# set SIM_CANDS {}
+# if {[info exists ::env(SCA_SIM_DIR)]} { lappend SIM_CANDS $::env(SCA_SIM_DIR) }
+# D:\FPGA\AES_SCA_10R\sim
+# lappend SIM_CANDS [pwd]
+# D:\FPGA\AES_SCA_10R\sim
+# D:/FPGA/AES_SCA_10R/sim
+# set SCRIPT_PATH ""
+# catch { set SCRIPT_PATH [info script] }
+# 0
+# if {$SCRIPT_PATH ne ""} { lappend SIM_CANDS [file dirname $SCRIPT_PATH] }
+# D:\FPGA\AES_SCA_10R\sim
+# D:/FPGA/AES_SCA_10R/sim
+# C:/intelFPGA_lite/17.1/modelsim_ase/win32aloem/../tcl/vsim
+# set SIM_DIR ""
+# foreach d $SIM_CANDS {
+#     set d [file normalize $d]
+#     if {[sca_is_sim_dir $d]} { set SIM_DIR $d; break }
+# }
+# if {$SIM_DIR eq ""} {
+#     sca_die "Khong xac dinh duoc thu muc sim. Da thu: $SIM_CANDS. Hay cd vao sim truoc hoac dat bien SCA_SIM_DIR"
+# }
+# cd $SIM_DIR
+# reading modelsim.ini
+# set ROOT_DIR [file normalize [file join $SIM_DIR ..]]
+# D:/FPGA/AES_SCA_10R
+# set TB_FILE  [file join $ROOT_DIR tb tb_aes_sca_trace.v]
+# D:/FPGA/AES_SCA_10R/tb/tb_aes_sca_trace.v
+# set TOP      tb_aes_sca_trace
+# tb_aes_sca_trace
+# 
+# if {$RTL_ARG eq "" && [info exists ::env(SCA_RTL_DIR)]} {
+#     set RTL_ARG $::env(SCA_RTL_DIR)
+# }
+# D:\FPGA\AES_SCA_10R\rtl
+# if {$RTL_ARG ne ""} {
+#     set RTL_DIR [file normalize $RTL_ARG]
+# } else {
+#     set RTL_DIR [file join $ROOT_DIR rtl]
+# }
+# D:/FPGA/AES_SCA_10R/rtl
+# set RTL_FILES [lsort [glob -nocomplain -directory $RTL_DIR *.v]]
+# D:/FPGA/AES_SCA_10R/rtl/aes128_iter_core.v D:/FPGA/AES_SCA_10R/rtl/aes_key_sched_iter.v D:/FPGA/AES_SCA_10R/rtl/aes_mix_columns.v D:/FPGA/AES_SCA_10R/rtl/aes_round_dp.v D:/FPGA/AES_SCA_10R/rtl/aes_sbox_rom.v D:/FPGA/AES_SCA_10R/rtl/aes_shift_rows.v D:/FPGA/AES_SCA_10R/rtl/aes_uart_top.v D:/FPGA/AES_SCA_10R/rtl/hex7seg.v D:/FPGA/AES_SCA_10R/rtl/uart_rx.v D:/FPGA/AES_SCA_10R/rtl/uart_tx.v
+# set USING_STUB 0
+# 0
+# if {[llength $RTL_FILES] == 0} {
+#     set STUB_DIR  [file join $ROOT_DIR rtl_stub]
+#     set RTL_FILES [lsort [glob -nocomplain -directory $STUB_DIR *.v]]
+#     set USING_STUB 1
+# }
+# 
+# Do rong cong debug -- phai KHOP voi aes128_iter_core.v (xem dau testbench)
+# set DBG_ROUND_W 4
+# 4
+# set DBG_PHASE_W 2
+# 2
+# 
+# Dat 1 neu muon xem song sau khi chay (cham hon, ton RAM); batch khong can
+# set USE_ACC 0
+# 0
+# 
+# echo "=================================================================="
+# ==================================================================
+# echo "DO> AES-128 SCA trace extraction"
+# DO> AES-128 SCA trace extraction
+# echo "DO> N_TRACES=$N_TRACES  SEED=$SEED  TEXT_BLOCKS=$TEXT_BLOCKS"
+# DO> N_TRACES=2000  SEED=1553997862  TEXT_BLOCKS=2
+# echo "DO> KEY      = $KEY_HEX"
+# DO> KEY      = 2b7e151628aed2a6abf7158809cf4f3c
+# echo "DO> SIM_DIR  = $SIM_DIR"
+# DO> SIM_DIR  = D:/FPGA/AES_SCA_10R/sim
+# echo "DO> RTL_DIR  = $RTL_DIR"
+# DO> RTL_DIR  = D:/FPGA/AES_SCA_10R/rtl
+# echo "=================================================================="
+# ==================================================================
+# 
+# ---- 3. Kiem tra dau vao ------------------------------------------------------
+# if {[llength $RTL_FILES] == 0} {
+#     sca_die "Khong tim thay file .v nao trong $RTL_DIR (va rtl_stub)"
+# }
+# if {$USING_STUB} {
+#     echo "DO> WARN_STUB: rtl trong -> dang dung rtl_stub (core thay the, KHONG phai core that)"
+# }
+# if {![file exists $TB_FILE]} {
+#     sca_die "Khong tim thay testbench $TB_FILE"
+# }
+# if {$TEXT_BLOCKS > 0 && ![file exists [file join $SIM_DIR demo_pt.hex]]} {
+#     sca_die "TEXT_BLOCKS=$TEXT_BLOCKS nhung thieu demo_pt.hex"
+# }
+# if {![regexp {^[0-9a-f]{32}$} $KEY_HEX]} {
+#     sca_die "KEY_HEX phai la 32 ky tu hex, nhan duoc: $KEY_HEX"
+# }
+# 
+# ---- 4. Thu vien work sach ----------------------------------------------------
+# if {[file exists work]} {
+#     catch { vdel -lib work -all }
+#     catch { file delete -force work }
+# }
+# 0
+# vlib work
+# vmap work work
+# Model Technology ModelSim - Intel FPGA Edition vmap 10.5b Lib Mapping Utility 2016.10 Oct  5 2016
+# vmap work work 
+# Modifying modelsim.ini
+# 
+# ---- 5. Bien dich -------------------------------------------------------------
+# set DEF_R "+define+DBG_ROUND_W=$DBG_ROUND_W"
+# +define+DBG_ROUND_W=4
+# set DEF_P "+define+DBG_PHASE_W=$DBG_PHASE_W"
+# +define+DBG_PHASE_W=2
+# foreach f $RTL_FILES {
+#     echo "DO> vlog $f"
+#     vlog -work work -vlog01compat $DEF_R $DEF_P $f
+# }
+# DO> vlog D:/FPGA/AES_SCA_10R/rtl/aes128_iter_core.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:12:40 on Dec 10,2026
+# vlog -work work -vlog01compat "+define+DBG_ROUND_W=4" "+define+DBG_PHASE_W=2" D:/FPGA/AES_SCA_10R/rtl/aes128_iter_core.v 
+# -- Compiling module aes128_iter_core
+# 
+# Top level modules:
+# 	aes128_iter_core
+# End time: 13:12:40 on Dec 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# DO> vlog D:/FPGA/AES_SCA_10R/rtl/aes_key_sched_iter.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:12:40 on Dec 10,2026
+# vlog -work work -vlog01compat "+define+DBG_ROUND_W=4" "+define+DBG_PHASE_W=2" D:/FPGA/AES_SCA_10R/rtl/aes_key_sched_iter.v 
+# -- Compiling module aes_key_sched_iter
+# 
+# Top level modules:
+# 	aes_key_sched_iter
+# End time: 13:12:40 on Dec 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# DO> vlog D:/FPGA/AES_SCA_10R/rtl/aes_mix_columns.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:12:40 on Dec 10,2026
+# vlog -work work -vlog01compat "+define+DBG_ROUND_W=4" "+define+DBG_PHASE_W=2" D:/FPGA/AES_SCA_10R/rtl/aes_mix_columns.v 
+# -- Compiling module aes_mix_columns
+# 
+# Top level modules:
+# 	aes_mix_columns
+# End time: 13:12:40 on Dec 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# DO> vlog D:/FPGA/AES_SCA_10R/rtl/aes_round_dp.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:12:40 on Dec 10,2026
+# vlog -work work -vlog01compat "+define+DBG_ROUND_W=4" "+define+DBG_PHASE_W=2" D:/FPGA/AES_SCA_10R/rtl/aes_round_dp.v 
+# -- Compiling module aes_round_dp
+# 
+# Top level modules:
+# 	aes_round_dp
+# End time: 13:12:40 on Dec 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# DO> vlog D:/FPGA/AES_SCA_10R/rtl/aes_sbox_rom.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:12:40 on Dec 10,2026
+# vlog -work work -vlog01compat "+define+DBG_ROUND_W=4" "+define+DBG_PHASE_W=2" D:/FPGA/AES_SCA_10R/rtl/aes_sbox_rom.v 
+# -- Compiling module aes_sbox_rom
+# 
+# Top level modules:
+# 	aes_sbox_rom
+# End time: 13:12:40 on Dec 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# DO> vlog D:/FPGA/AES_SCA_10R/rtl/aes_shift_rows.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:12:40 on Dec 10,2026
+# vlog -work work -vlog01compat "+define+DBG_ROUND_W=4" "+define+DBG_PHASE_W=2" D:/FPGA/AES_SCA_10R/rtl/aes_shift_rows.v 
+# -- Compiling module aes_shift_rows
+# 
+# Top level modules:
+# 	aes_shift_rows
+# End time: 13:12:40 on Dec 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# DO> vlog D:/FPGA/AES_SCA_10R/rtl/aes_uart_top.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:12:40 on Dec 10,2026
+# vlog -work work -vlog01compat "+define+DBG_ROUND_W=4" "+define+DBG_PHASE_W=2" D:/FPGA/AES_SCA_10R/rtl/aes_uart_top.v 
+# -- Compiling module aes_uart_top
+# 
+# Top level modules:
+# 	aes_uart_top
+# End time: 13:12:40 on Dec 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# DO> vlog D:/FPGA/AES_SCA_10R/rtl/hex7seg.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:12:40 on Dec 10,2026
+# vlog -work work -vlog01compat "+define+DBG_ROUND_W=4" "+define+DBG_PHASE_W=2" D:/FPGA/AES_SCA_10R/rtl/hex7seg.v 
+# -- Compiling module hex7seg
+# 
+# Top level modules:
+# 	hex7seg
+# End time: 13:12:40 on Dec 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# DO> vlog D:/FPGA/AES_SCA_10R/rtl/uart_rx.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:12:40 on Dec 10,2026
+# vlog -work work -vlog01compat "+define+DBG_ROUND_W=4" "+define+DBG_PHASE_W=2" D:/FPGA/AES_SCA_10R/rtl/uart_rx.v 
+# -- Compiling module uart_rx
+# 
+# Top level modules:
+# 	uart_rx
+# End time: 13:12:40 on Dec 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# DO> vlog D:/FPGA/AES_SCA_10R/rtl/uart_tx.v
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:12:40 on Dec 10,2026
+# vlog -work work -vlog01compat "+define+DBG_ROUND_W=4" "+define+DBG_PHASE_W=2" D:/FPGA/AES_SCA_10R/rtl/uart_tx.v 
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	uart_tx
+# End time: 13:12:40 on Dec 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# echo "DO> vlog $TB_FILE"
+# DO> vlog D:/FPGA/AES_SCA_10R/tb/tb_aes_sca_trace.v
+# vlog -work work -vlog01compat $DEF_R $DEF_P $TB_FILE
+# Model Technology ModelSim - Intel FPGA Edition vlog 10.5b Compiler 2016.10 Oct  5 2016
+# Start time: 13:12:40 on Dec 10,2026
+# vlog -work work -vlog01compat "+define+DBG_ROUND_W=4" "+define+DBG_PHASE_W=2" D:/FPGA/AES_SCA_10R/tb/tb_aes_sca_trace.v 
+# -- Compiling module tb_aes_sca_trace
+# 
+# Top level modules:
+# 	tb_aes_sca_trace
+# End time: 13:12:40 on Dec 10,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# ---- 6. Xoa output cu de khong doc nham ket qua lan truoc ---------------------
+# foreach f {traces_input.txt traces_leakage_raw.txt demo_text_io.txt demo_text_leak.txt} {
+#     if {[file exists $f]} { file delete -force $f }
+# }
+# 
+# ---- 7. Mo phong --------------------------------------------------------------
+#   -onfinish stop : $finish chi dung mo phong, khong dong ModelSim (GUI)
+#   KEY chi truyen khi khac khoa NIST mac dinh (tranh phu thuoc cach -g phan tich 128'h)
+# set VSIM_ARGS [list -t 1ps -onfinish stop \
+#     -gN_TRACES=$N_TRACES -gSEED=$SEED -gTEXT_BLOCKS=$TEXT_BLOCKS]
+# -t 1ps -onfinish stop -gN_TRACES=2000 -gSEED=1553997862 -gTEXT_BLOCKS=2
+# if {$KEY_HEX ne $NIST_KEY} {
+#     lappend VSIM_ARGS "-gKEY=128'h$KEY_HEX"
+# }
+# if {$USE_ACC} {
+#     lappend VSIM_ARGS -voptargs=+acc
+# }
+# lappend VSIM_ARGS work.$TOP
+# -t 1ps -onfinish stop -gN_TRACES=2000 -gSEED=1553997862 -gTEXT_BLOCKS=2 work.tb_aes_sca_trace
+# echo "DO> vsim $VSIM_ARGS"
+# DO> vsim -t 1ps -onfinish stop -gN_TRACES=2000 -gSEED=1553997862 -gTEXT_BLOCKS=2 work.tb_aes_sca_trace
+# eval vsim $VSIM_ARGS
+# vsim -t 1ps -onfinish stop work.tb_aes_sca_trace -gSEED=1553997862 -gTEXT_BLOCKS=2 -gN_TRACES=2000 
+# Start time: 13:12:40 on Dec 10,2026
+# Loading work.tb_aes_sca_trace
+# Loading work.aes128_iter_core
+# Loading work.aes_key_sched_iter
+# Loading work.aes_sbox_rom
+# Loading work.aes_round_dp
+# Loading work.aes_shift_rows
+# Loading work.aes_mix_columns
+# ** Warning: (vsim-3017) D:/FPGA/AES_SCA_10R/tb/tb_aes_sca_trace.v(77): [TFMPC] - Too few port connections. Expected 13, found 12.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_aes_sca_trace/u_dut File: D:/FPGA/AES_SCA_10R/rtl/aes128_iter_core.v
+# ** Warning: (vsim-3722) D:/FPGA/AES_SCA_10R/tb/tb_aes_sca_trace.v(77): [TFMPC] - Missing connection for port 'dbg_key'.
+# 
+# set t0 [clock seconds]
+# 1796883161
+# run -all
+# [TB] NIST sanity PASS  CT=3925841d02dc09fbdc118597196a0b32  latency=21 clk
+# [TB][TEXT] khoi 0  PT=68656c6c6f2074c3b469206cc3a0204d -> CT=da52d1d7b4d12b8b752d528967226c8d
+# [TB][TEXT] khoi 1  PT=e1baa16e680b0b0b0b0b0b0b0b0b0b0b -> CT=6292ca156de307f4ef2f2862398431c3
+# [TB] 200 / 2000 traces  (t = 97560000)
+# [TB] 400 / 2000 traces  (t = 193560000)
+# [TB] 600 / 2000 traces  (t = 289560000)
+# [TB] 800 / 2000 traces  (t = 385560000)
+# [TB] 1000 / 2000 traces  (t = 481560000)
+# [TB] 1200 / 2000 traces  (t = 577560000)
+# [TB] 1400 / 2000 traces  (t = 673560000)
+# [TB] 1600 / 2000 traces  (t = 769560000)
+# [TB] 1800 / 2000 traces  (t = 865560000)
+# [TB] 2000 / 2000 traces  (t = 961560000)
+# ==================================================================
+#  AES128 SCA TRACE EXTRACTION:             DONE
+#    Traces          : 2000  (loi/timeout: 0)
+#    Latency (clk)   : min 21 / max 21  -> HANG SO (constant-time, vet tu can chinh)
+#    Mau leakage     : 42042 dong  (21 mau/trace)
+#    Chu ky mo phong : 48000  (24 clk/trace ke ca GAP)
+#    Files           : traces_input.txt , traces_leakage_raw.txt
+# ==================================================================
+# ** Note: $finish    : D:/FPGA/AES_SCA_10R/tb/tb_aes_sca_trace.v(252)
+#    Time: 961600 ns  Iteration: 1  Instance: /tb_aes_sca_trace
+# Break in Module tb_aes_sca_trace at D:/FPGA/AES_SCA_10R/tb/tb_aes_sca_trace.v line 252
+# Stopped at D:/FPGA/AES_SCA_10R/tb/tb_aes_sca_trace.v line 252
+# set dt [expr {[clock seconds] - $t0}]
+# 2
+# 
+# ---- 8. Tong ket --------------------------------------------------------------
+# if {[file exists traces_leakage_raw.txt]} {
+#     set kb_in   [expr {[file size traces_input.txt] / 1024}]
+#     set kb_leak [expr {[file size traces_leakage_raw.txt] / 1024}]
+#     echo "DO> traces_input.txt       : $kb_in KB"
+#     echo "DO> traces_leakage_raw.txt : $kb_leak KB"
+#     if {[file exists demo_text_io.txt]} {
+#         echo "DO> demo_text_io.txt       : OK"
+#     }
+#     echo "DO> Thoi gian mo phong     : $dt s"
+#     echo "DO> SIM_DONE"
+# } else {
+#     echo "DO> ERROR: khong co file output, xem log TB o tren"
+# }
+# DO> traces_input.txt       : 145 KB
+# DO> traces_leakage_raw.txt : 3198 KB
+# DO> demo_text_io.txt       : OK
+# DO> Thoi gian mo phong     : 2 s
+# DO> SIM_DONE
+# quit -sim
+# End time: 13:12:43 on Dec 10,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 2
+#  quit -f
